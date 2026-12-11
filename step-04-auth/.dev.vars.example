@@ -1,0 +1,10 @@
+# Copy this file to .dev.vars (git-ignored) for `npm run dev`, and fill in real
+# values there, never here. The deployed Worker gets its secret with
+# `cf workers secrets update BETTER_AUTH_SECRET`, run in your own terminal.
+
+# At least 32 random characters. Make one with:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-with-at-least-32-random-characters
+
+# Local address of `npm run dev`, so tokens are issued for http://localhost:8787/mcp.
+BETTER_AUTH_URL=http://localhost:8787
