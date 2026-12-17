@@ -2,6 +2,10 @@
 
 **Live MCP URL:** https://learn-mcp-step-06.farhankhanawan.workers.dev/mcp
 
+Route: FDE Hackathon
+
+Hours: total 4
+
 ## What I built
 
 The step 05 server, copied as a new Worker (`learn-mcp-step-06`), can now page through orders, total sales and save a new order. Two separate guards keep each company's rows apart.
