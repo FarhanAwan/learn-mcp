@@ -58,4 +58,6 @@ One thing went wrong first: with the step 03 connector still added, ChatGPT sent
 
 ## Reflection
 
-_(three lines in my own words, to be added)_
+- What I learned: signing in proves who you are, but the server must still check what you may do on every call. The company comes from the signed token and the role is read again from the database, so a person who is removed loses access on their next call.
+- What was hard and how I got past it: ChatGPT kept answering "List my notes" from the step 03 server, because both servers had a tool with the same name. The server logs showed which one was called; I removed the step 03 connector and the same question then reached step 04.
+- What I will learn next on my own: how to make sign-in safer with email verification and rate limits, which this step leaves open for step 16 (Better Auth docs).
