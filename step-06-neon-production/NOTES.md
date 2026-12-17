@@ -118,6 +118,10 @@ Tested on 17 December 2026 with the step 04 and step 05 connectors switched off.
 - The password of `sales_connector` on the live branch was made by a script and given only to Hyperdrive.
 - To see it in the dashboard: **Hyperdrive**, `learn-mcp-step-06`, **Metrics** shows the number of queries.
 
+## Practice
+
+Practice: 1 B, 2 C, 3 C, 4 D, 5 B, 6 D, 7 D, 8 A, 9 B, 10 C, 11 A, 12 D, 13 D, 14 B, 15 A
+
 ## Reflection
 
 - What I learned: one lock is not enough to keep companies apart. Each query asks only for its own company, and the database checks again with row-level security. When I removed the filter from one query, every answer still looked right, so I also need a test for each lock on its own.
