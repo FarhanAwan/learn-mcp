@@ -1,0 +1,44 @@
+{
+  "name": "learn-mcp-step-06",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "deploy": "cf deploy",
+    "test": "vitest run",
+    "typecheck": "cf workers types && tsc",
+    "auth:generate": "auth generate --config src/auth.cli.ts --yes --output migrations/new.sql",
+    "auth:migrate:local": "cf d1 migrations apply f5a5d2e7-3c3a-4ae7-be78-ff8719aa3d54 --local --dir migrations",
+    "auth:migrate:remote": "cf d1 migrations apply f5a5d2e7-3c3a-4ae7-be78-ff8719aa3d54 --dir migrations",
+    "db:migrate:dev": "node scripts/migrate.ts --env-file .env.dev",
+    "db:migrate:step-06": "node scripts/migrate.ts --env-file .env.step-06",
+    "db:status:dev": "node scripts/migrate.ts --env-file .env.dev --status",
+    "db:status:step-06": "node scripts/migrate.ts --env-file .env.step-06 --status",
+    "db:seed:dev": "node scripts/seed-company.ts --env-file .env.dev",
+    "db:seed:step-06": "node scripts/seed-company.ts --env-file .env.step-06",
+    "db:connector:dev": "node scripts/connector-login.ts --env-file .env.dev --local",
+    "hyperdrive:create": "node scripts/connector-login.ts --env-file .env.step-06 --hyperdrive learn-mcp-step-06"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.30",
+    "@better-auth/core": "1.7.30",
+    "@better-auth/mcp": "1.7.30",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.35.1",
+    "better-auth": "1.7.30",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.1.1",
+    "@cloudflare/vitest-plugin": "1.11.1",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "auth": "1.7.30",
+    "cf": "1.0.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

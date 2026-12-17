@@ -1,0 +1,15 @@
+# Copy this file to .dev.vars (git-ignored) for `npm run dev`, and fill in real
+# values there, never here. The deployed Worker gets its secret with
+# `cf workers secrets update BETTER_AUTH_SECRET`, run in your own terminal.
+
+# At least 32 random characters. Make one with:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-with-at-least-32-random-characters
+
+# No database password here: the Worker never gets one. Four more git-ignored
+# files hold the connection strings, same KEY=value format:
+#   .env.step-06  DATABASE_URL=<owner role, step-06 branch>            migrations for the deployed Worker
+#   .env.dev      DATABASE_URL=<owner role, step-06-dev branch>        migrations for local work
+#   .env.test     TEST_DATABASE_URL=<owner role, step-06-test branch>  wiped and rebuilt by every test run
+#   .env          CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=<connector role, step-06-dev branch>
+#                 written by `npm run db:connector:dev`; `npm run dev` reads it
