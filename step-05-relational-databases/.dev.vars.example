@@ -1,0 +1,18 @@
+# Copy this file to .dev.vars (git-ignored) for `npm run dev`, and fill in real
+# values there, never here. The deployed Worker gets its secrets with
+# `cf workers secrets update <NAME>`, run in your own terminal.
+
+# At least 32 random characters. Make one with:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-with-at-least-32-random-characters
+
+# Local address of `npm run dev`, so tokens are issued for http://localhost:8787/mcp.
+BETTER_AUTH_URL=http://localhost:8787
+
+# The Neon connection string of your step-05-dev branch (Neon console, the
+# branch's Connect button). It contains a password: keep it out of git.
+DATABASE_URL=paste-the-step-05-dev-branch-connection-string-here
+
+# Two more git-ignored files, same KEY=value format:
+#   .env.step-05  DATABASE_URL=<the step-05 branch>       (migrations for the deployed Worker)
+#   .env.test     TEST_DATABASE_URL=<the step-05-test branch>  (wiped and rebuilt by every test run)
