@@ -1,0 +1,20 @@
+# Copy this file to .dev.vars (git-ignored) for `npm run dev`, and fill in real
+# values there, never here. The deployed Worker gets its secret with
+# `cf workers secrets update BETTER_AUTH_SECRET`, run in your own terminal.
+
+# At least 32 random characters. Make one with:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-with-at-least-32-random-characters
+
+# No database password here: the Worker never gets one. Four more git-ignored
+# files hold the connection strings, same KEY=value format. All are the direct
+# address (connection pooling off in Neon's Connect window), owner role:
+#   .env.step-07  DATABASE_URL=<shared database: branch step-07>
+#                 ENTERPRISE_DATABASE_URL=<dedicated database: another Neon project>
+#   .env.dev      DATABASE_URL=<branch step-07-dev>        local work
+#   .env.test     TEST_DATABASE_URL=<branch step-07-test>  wiped and rebuilt by every test run
+#   .env          the connector role's two local connection strings
+#                 written by `npm run db:connector:dev`; `npm run dev` reads it
+#
+# On the dev and test branches the "dedicated" database is a second database,
+# called enterprise, that the scripts make by themselves.
