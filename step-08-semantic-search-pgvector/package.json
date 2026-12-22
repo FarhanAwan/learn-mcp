@@ -1,0 +1,49 @@
+{
+  "name": "learn-mcp-step-08",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "deploy": "cf deploy",
+    "test": "vitest run",
+    "typecheck": "cf workers types && tsc",
+    "auth:generate": "auth generate --config src/auth.cli.ts --yes --output migrations/new.sql",
+    "auth:migrate:local": "cf d1 migrations apply 5e6b8c91-1bed-4d6a-ac23-30f108511bcc --local --dir migrations",
+    "auth:migrate:remote": "cf d1 migrations apply 5e6b8c91-1bed-4d6a-ac23-30f108511bcc --dir migrations",
+    "db:migrate:dev": "node scripts/migrate.ts --env-file .env.dev",
+    "db:migrate:step-08": "node scripts/migrate.ts --env-file .env.step-08",
+    "db:status:dev": "node scripts/migrate.ts --env-file .env.dev --status",
+    "db:status:step-08": "node scripts/migrate.ts --env-file .env.step-08 --status",
+    "db:connector:dev": "node scripts/connector-login.ts --env-file .env.dev --local",
+    "hyperdrive:create": "node scripts/connector-login.ts --env-file .env.step-08 --hyperdrive learn-mcp-step-08",
+    "tenant:dev": "node scripts/tenant.ts --local",
+    "tenant": "node scripts/tenant.ts --live",
+    "embed": "node scripts/embed.ts --live",
+    "embed:dev": "node scripts/embed.ts --local",
+    "eval:retrieval": "node scripts/eval-retrieval.ts",
+    "explain:dev": "node scripts/explain-search.ts",
+    "compare:search": "node scripts/compare-search.ts"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.30",
+    "@better-auth/core": "1.7.30",
+    "@better-auth/mcp": "1.7.30",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.35.1",
+    "better-auth": "1.7.30",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.1.1",
+    "@cloudflare/vitest-plugin": "1.11.1",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "auth": "1.7.30",
+    "cf": "1.0.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

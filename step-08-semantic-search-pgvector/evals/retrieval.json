@@ -1,0 +1,17 @@
+{
+  "about": "The retrieval question set (book lesson 19.16). Six questions per company, in a user's own words: five the company's policies answer, with the document and line that must come back in the top three, and one they don't cover, which must abstain. The same first question is asked of both companies, and each must get its own rule. Policies: policies/company-a and policies/company-b.",
+  "questions": [
+    { "company": "company-a", "question": "Can I give 15% off to a new customer?", "expect": { "document": "discounts.md", "line": 6 } },
+    { "company": "company-a", "question": "A shop opened a bag of rice and now wants to send it back. Is that OK?", "expect": { "document": "returns.md", "line": 4 } },
+    { "company": "company-a", "question": "How long can a regular buyer wait before paying our invoice?", "expect": { "document": "credit-terms.md", "line": 4 } },
+    { "company": "company-a", "question": "Can we lower the price of sunflower oil for a good customer?", "expect": { "document": "discounts.md", "line": 7 } },
+    { "company": "company-a", "question": "A customer still hasn't paid after six weeks. What do we do?", "expect": { "document": "credit-terms.md", "line": 5 } },
+    { "company": "company-a", "question": "How many days of annual leave do warehouse staff get?", "expect": "abstain" },
+    { "company": "company-b", "question": "Can I give 15% off to a new customer?", "expect": { "document": "discounts.md", "line": 6 } },
+    { "company": "company-b", "question": "Will we take back a packet of tea the customer has already opened?", "expect": { "document": "returns.md", "line": 4 } },
+    { "company": "company-b", "question": "Do we charge anything when a shop sends stock back because it changed its mind?", "expect": { "document": "returns.md", "line": 6 } },
+    { "company": "company-b", "question": "What happens to a shop that pays us late twice this year?", "expect": { "document": "credit-terms.md", "line": 6 } },
+    { "company": "company-b", "question": "What is the most credit we can give our biggest customer?", "expect": { "document": "credit-terms.md", "line": 4 } },
+    { "company": "company-b", "question": "Which courier do we use for deliveries to Quetta?", "expect": "abstain" }
+  ]
+}

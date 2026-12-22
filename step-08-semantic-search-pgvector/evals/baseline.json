@@ -1,0 +1,5 @@
+{
+  "about": "The lowest scores the question set may reach, per model. CI (npm test) checks the test embedder; npm run eval:retrieval checks the real model. Raise a number when retrieval gets better; never lower one to make a build pass.",
+  "test-hash-v1": { "foundInTop3": 2, "correctAbstentions": 2 },
+  "@cf/baai/bge-m3": { "foundInTop3": 9, "correctAbstentions": 2 }
+}
