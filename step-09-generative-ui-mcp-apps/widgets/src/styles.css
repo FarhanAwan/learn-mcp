@@ -1,0 +1,88 @@
+/* The host's colours and fonts first, our own only where it sends none. The SDK sets
+   color-scheme from the host's theme, and light-dark() follows it. */
+:root {
+  color-scheme: light dark;
+  --surface: var(--color-background-primary, light-dark(#ffffff, #191919));
+  --raised: var(--color-background-secondary, light-dark(#f4f4f2, #262626));
+  --ink: var(--color-text-primary, light-dark(#191919, #efefef));
+  --muted: var(--color-text-secondary, light-dark(#5c5c5c, #a8a8a8));
+  --line: var(--color-border-tertiary, light-dark(#e2e2e0, #3a3a3a));
+  --edge: var(--color-border-primary, light-dark(#8a8a86, #7d7d7d));
+  --bad: var(--color-text-danger, light-dark(#b3261e, #ff9d94));
+  --good: var(--color-text-success, light-dark(#1a6b2b, #7fd491));
+  --ring: var(--color-ring-primary, light-dark(#257de0, #338ced));
+  /* The chart's one colour: ours in both modes, because hosts send no chart colours. */
+  --series: light-dark(#257de0, #338ced);
+  --radius: var(--border-radius-md, 8px);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 14px/1.45 var(--font-sans, system-ui, sans-serif);
+}
+main { padding: 14px; }
+h1 { font-size: 16px; line-height: 1.3; margin: 0; font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.stack { display: grid; gap: 12px; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.spread { justify-content: space-between; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.busy { opacity: 0.55; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.notice { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--raised); overflow-wrap: anywhere; }
+.notice.error { border-color: var(--bad); }
+.notice.success { border-color: var(--good); }
+.problem { color: var(--bad); font-size: 13px; }
+
+button, input, select { font: inherit; color: inherit; }
+button { min-height: 34px; padding: 5px 12px; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--surface); cursor: pointer; }
+button:hover:not(:disabled) { background: var(--raised); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.main, button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+button.main:hover:not(:disabled) { background: var(--ink); opacity: 0.88; }
+button.link { min-height: 24px; padding: 0 4px; margin: -2px 0 -2px -4px; border-color: transparent; background: none; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* Wide tables scroll inside their own box, never the whole screen. */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 13px; white-space: nowrap; }
+th.num, td.num { text-align: right; }
+th:last-child, td:last-child { padding-right: 0; }
+.tag { display: inline-block; border: 1px solid var(--edge); border-radius: 999px; padding: 0 7px; font-size: 12px; white-space: nowrap; }
+/* In a narrow chat the date moves under the order number, so the total stays in view. */
+.small-only { display: none; }
+@media (max-width: 480px) {
+  .wide-only { display: none; }
+  .small-only { display: block; white-space: nowrap; font-size: 12px; }
+}
+.lines { margin: 0; padding: 2px 0 4px; list-style: none; }
+
+/* Columns by month */
+.plot { position: relative; height: 170px; margin-left: 46px; border-bottom: 1px solid var(--edge); }
+.tick { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
+.tick span { position: absolute; right: 100%; top: -9px; padding-right: 8px; font-size: 12px; color: var(--muted); }
+.columns { position: absolute; inset: 0; display: flex; }
+.slot { flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 1px; }
+.column { width: 100%; max-width: 24px; min-height: 0; background: var(--series); border-radius: 4px 4px 0 0; }
+.slot.active { background: var(--raised); }
+.months { position: relative; display: flex; margin-left: 46px; height: 20px; font-size: 12px; color: var(--muted); }
+.months span { flex: 1; min-width: 0; display: flex; justify-content: center; white-space: nowrap; }
+
+/* Bars by product or customer */
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.bar { display: flex; align-items: center; gap: 8px; }
+.bar i { display: block; height: 14px; min-width: 1px; background: var(--series); border-radius: 0 4px 4px 0; }
+
+/* Order form */
+label, .label { display: grid; gap: 4px; align-content: start; font-size: 13px; color: var(--muted); min-width: 0; }
+input, select { width: 100%; min-height: 34px; padding: 5px 9px; color: var(--ink); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius); }
+[aria-invalid="true"] { border-color: var(--bad); }
+.fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.line { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) 88px; align-items: start; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.line .row { grid-column: 1 / -1; }
