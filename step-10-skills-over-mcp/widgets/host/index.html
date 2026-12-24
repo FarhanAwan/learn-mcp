@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Widget test host</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body { margin: 0; padding: 16px; font: 14px system-ui, sans-serif; background: #f4f4f2; color: #191919; }
+      body.dark { background: #101010; color: #efefef; }
+      .bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; align-items: end; }
+      .bar label { display: grid; gap: 3px; }
+      iframe { display: block; border: 1px solid #8886; border-radius: 12px; height: 120px; max-width: 100%; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="bar" id="bar"></div>
+    <iframe id="frame" title="Widget" sandbox="allow-scripts"></iframe>
+    <pre id="log" aria-label="What the widget asked for"></pre>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

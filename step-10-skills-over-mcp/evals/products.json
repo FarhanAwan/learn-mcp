@@ -1,0 +1,14 @@
+{
+  "about": "Product searches for find_products, on the demo catalog. Three are product codes (a name and a size, the way a rep types an order line), five ask by meaning, and one asks for something the catalog doesn't sell. A question passes when one of the products listed under expect is in the top three, or, for \"abstain\", when nothing reaches the threshold. Used by npm run compare:search to decide whether find_products needs search by words beside search by meaning.",
+  "questions": [
+    { "kind": "code", "request": "Sella 5kg", "expect": ["Sella Rice 5kg"] },
+    { "kind": "code", "request": "Nimko 400g", "expect": ["Nimko Mix 400g"] },
+    { "kind": "code", "request": "Canola 5L", "expect": ["Canola Oil 5L"] },
+    { "kind": "meaning", "request": "something hot to drink with breakfast", "expect": ["Black Tea 900g", "Green Tea 250g"] },
+    { "kind": "meaning", "request": "fat for deep frying pakoras", "expect": ["Sunflower Oil 5L", "Banaspati Ghee 1kg", "Canola Oil 5L"] },
+    { "kind": "meaning", "request": "a snack to put out for guests at tea time", "expect": ["Nimko Mix 400g", "Salted Crisps 50g"] },
+    { "kind": "meaning", "request": "soap for cleaning greasy pans", "expect": ["Dish Wash Liquid 1L"] },
+    { "kind": "meaning", "request": "what makes biryani yellow and fragrant", "expect": ["Saffron 1g", "Turmeric Powder 200g", "Basmati Rice 5kg"] },
+    { "kind": "abstain", "request": "fridge for keeping vaccines cold", "expect": "abstain" }
+  ]
+}
